@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@config "../../tailwind.config.mjs";
+@plugin "tailwindcss-animate";
+
+@layer base {
+  :root {
+    --background: 2 55% 8%;
+    --foreground: 0 0% 96%;
+
+    --muted: 2 24% 14%;
+    --muted-foreground: 0 0% 72%;
+
+    --popover: 2 55% 8%;
+    --popover-foreground: 0 0% 96%;
+
+    --card: 2 44% 10%;
+    --card-foreground: 0 0% 96%;
+
+    --border: 358 22% 25%;
+    --input: 358 22% 25%;
+
+    --primary: 356 89% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 2 26% 18%;
+    --secondary-foreground: 0 0% 96%;
+
+    --accent: 2 26% 18%;
+    --accent-foreground: 0 0% 96%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 100%;
+
+    --ring: 356 89% 53%;
+    --radius: 0.9rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-outfit), sans-serif;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -22px, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes spin-cube {
+  0% {
+    transform: rotateX(-22deg) rotateY(0deg);
+  }
+  50% {
+    transform: rotateX(-24deg) rotateY(180deg);
+  }
+  100% {
+    transform: rotateX(-22deg) rotateY(360deg);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mesh {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(242, 26, 40, 0.25), transparent 34%),
+    radial-gradient(circle at 84% 26%, rgba(255, 102, 112, 0.18), transparent 30%),
+    radial-gradient(circle at 48% 86%, rgba(255, 187, 193, 0.15), transparent 28%),
+    linear-gradient(transparent 97%, rgba(148, 163, 184, 0.12) 100%),
+    linear-gradient(90deg, transparent 97%, rgba(148, 163, 184, 0.12) 100%);
+  background-size: auto, auto, auto, 48px 48px, 48px 48px;
+}
+
+.ambient {
+  position: fixed;
+  border-radius: 9999px;
+  z-index: -3;
+  filter: blur(0.2px);
+  animation: float 8s ease-in-out infinite;
+}
+
+.ambient-one {
+  left: 7%;
+  top: 13%;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle at 30% 30%, #ff9ea6, #f21a28 58%, rgba(0, 0, 0, 0) 100%);
+}
+
+.ambient-two {
+  right: 8%;
+  top: 52%;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle at 30% 30%, #ffc4c9, #be1520 60%, rgba(0, 0, 0, 0) 100%);
+  animation-delay: 1s;
+}
+
+.ambient-three {
+  left: 38%;
+  bottom: 9%;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle at 30% 30%, #ffe3e6, #f85f6b 60%, rgba(0, 0, 0, 0) 100%);
+  animation-delay: 0.6s;
+}
+
+.panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 30px 60px -34px rgba(242, 26, 40, 0.48);
+}
+
+.showcase-3d {
+  transform: perspective(1300px) rotateX(7deg) rotateY(-7deg);
+}
+
+.cube-wrap {
+  display: grid;
+  place-items: center;
+  padding-top: 0.8rem;
+  perspective: 900px;
+}
+
+.cube {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  transform-style: preserve-3d;
+  animation: spin-cube 12s linear infinite;
+}
+
+.face {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, rgba(242, 26, 40, 0.52), rgba(41, 7, 9, 0.5));
+}
+
+.front { transform: translateZ(70px); }
+.back { transform: rotateY(180deg) translateZ(70px); }
+.right { transform: rotateY(90deg) translateZ(70px); }
+.left { transform: rotateY(-90deg) translateZ(70px); }
+.top { transform: rotateX(90deg) translateZ(70px); }
+.bottom { transform: rotateX(-90deg) translateZ(70px); }
+
+.reveal {
+  animation: reveal 0.7s ease both;
+}
+
+@media (max-width: 1024px) {
+  .showcase-3d {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient,
+  .cube,
+  .reveal {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
